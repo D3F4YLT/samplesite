@@ -2,18 +2,35 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Главная :: Доска обьявлений</title>
+    <title>Главная :: Доска объявлений</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-
-    <h1> Обьявления</h1>
-
+<header class="navbar">
+    <div class="container">
+        <h1>Доска объявлений</h1>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#">Объявления</a>
+            <a href="#">Контакты</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <h2>Объявления</h2>
     {% for bb in bbs %}
-        <div>
+        <div class="card">
             <h2>{{ bb.title }}</h2>
             <p>{{ bb.content }}</p>
-            <p>{{ bb.published|date:"d.m.Y H:i:s" }}</p>
+            <p class="date">Опубликовано: {{ bb.published|date:"d.m.Y H:i:s" }}</p>
         </div>
+    {% empty %}
+        <p>Объявлений пока нет.</p>
     {% endfor %}
+</main>
+<footer class="footer">
+    <p>© 2026 AKA</p>
+</footer>
 </body>
 </html>

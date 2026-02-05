@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+.container {
+    width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.navbar {
+    background: #222;
+    color: #fff;
+    padding: 15px 0;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar a {
+    color: #fff;
+    margin-left: 15px;
+    text-decoration: none;
+}
+.card {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    animation: chameleon 5s infinite;
+}
+.card h2 {
+    margin-top: 0;
+}
+.date {
+    font-size: 14px;
+    color: #777;
+}
+.footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+@keyframes chameleon {
+    0% { background-color: #ffadad; }
+    25% { background-color: #ffd6a5; }
+    50% { background-color: #fdffb6; }
+    75% { background-color: #caffbf; }
+    100% { background-color: #ffadad; }
+}
