@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>{% block title %}Главная{% endblock %} :: Доска объявлений</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-$END$
+<header class="navbar">
+    <div class="container">
+        <h1>Доска объявлений</h1>
+        <nav>
+            <a href="{% url 'bboard:index' %}">Main</a>
+            <a href="{% url 'bboard:add' %}">Добавить</a>
+            {% for rubric in rubrics %}
+                <a> href="{% url 'bboard:by_rubric' rubric.pk %}">{{ rubric.name }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <h2>Объявления</h2>
+    {% for bb in bbs %}
+        <div class="card">
+            <h2>{{ bb.title }}</h2>
+            <p>{{ bb.content }}</p>
+            <p class="date">Опубликовано: {{ bb.published|date:"d.m.Y H:i:s" }}</p>
+        </div>
+    {% empty %}
+        <p>Объявлений пока нет.</p>
+    {% endfor %}
+</main>
+<footer class="footer">
+    <p>© 2026 AKA</p>
+</footer>
 </body>
 </html>
