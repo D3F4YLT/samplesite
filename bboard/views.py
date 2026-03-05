@@ -1,10 +1,13 @@
-from django.http import HttpResponse, HttpResponseRedirect
-from django.shortcuts import render
+import json
+
+from django.http import HttpResponse, HttpResponseRedirect, HttpResponseNotFound, Http404, JsonResponse
+from django.shortcuts import render, get_object_or_404
 from django.template import loader
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView
 from django.template.loader import get_template, render_to_string
 from django.db.models import Count
+from django.views.decorators.http import require_http_methods
 
 from bboard.forms import BbForm
 from bboard.models import Bb, Rubric
@@ -123,3 +126,21 @@ def add_and_save(request):
 def sms_list(request):
     sms_list = SMS.objects.all().order_by("-id")
     return render(request, "templates/sms_list.html", {"sms_list": sms_list})
+
+@require_http_methods(['GET', 'POST'])
+def bb_detail(request, bb_id):
+    try:
+        # bb = Bb.objects.get(pk=bb_id)
+        bb = get_object_or_404(Bb, pk=bb_id)
+        rubrics = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
+        context = {'bb': bb, 'rubrics': rubrics}
+    except Bb.DoesNotExist:
+        # return HttpResponseNotFound('<h1>Bb does not exist</h1>')
+        return Http404('<h1>Bb does not exist</h1>')
+    return render(request, 'bb_detail.html', context)
+
+# def bb_detail(request, bb_id):
+#     bb = Bb.objects.get(pk=bb_id)
+#     # data = {'title': 'Moto', 'content': 'old', 'price':10_000.00}
+#     data = {'title': bb.title, 'content': bb.content, 'price': bb.price}
+#     return JsonResponse(data)
