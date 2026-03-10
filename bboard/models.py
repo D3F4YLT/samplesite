@@ -126,3 +126,11 @@ class Bb(models.Model):
         verbose_name_plural = 'Объявления'
         ordering = ['-published', 'title']
         # get_latest_by = ['edited', 'published']
+
+class Task(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title

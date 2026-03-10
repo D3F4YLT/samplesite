@@ -8,9 +8,11 @@ from django.views.generic import CreateView
 from django.template.loader import get_template, render_to_string
 from django.db.models import Count
 from django.views.decorators.http import require_http_methods
+from django.shortcuts import redirect
 
 from bboard.forms import BbForm
-from bboard.models import Bb, Rubric
+from bboard.models import Bb, Rubric, Task
+
 
 # def index(request):
 #     resp = HttpResponse('Здесь будет', content_type='text/plain; charset=utf-8')
@@ -27,9 +29,14 @@ from bboard.models import Bb, Rubric
 #     return HttpResponse(template.render(context, request))
 
 def index(request):
+
+    if not request.user.is_authenticated:
+        return redirect('/create/')
+
     bbs = Bb.objects.order_by('-published')
     rubrics = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
-    context = {'bbs' : bbs, 'rubrics': rubrics}
+    context = {'bbs': bbs, 'rubrics': rubrics}
+
     return HttpResponse(render_to_string('index.html', context, request))
 
 # def index(request):
@@ -144,3 +151,37 @@ def bb_detail(request, bb_id):
 #     # data = {'title': 'Moto', 'content': 'old', 'price':10_000.00}
 #     data = {'title': bb.title, 'content': bb.content, 'price': bb.price}
 #     return JsonResponse(data)
+
+
+# def index(request):
+#     with open("request_log.txt", "a", encoding="utf-8") as f:
+#         f.write(f"IP: {request.META.get('REMOTE_ADDR')}\n")
+#         f.write(f"Method: {request.method}\n")
+#         f.write(f"Path: {request.path}\n")
+#         f.write("---------------------\n")
+#
+#     if not request.user.is_authenticated:
+#         return redirect('/add/')
+
+def get_all_tasks(request):
+    tasks = Task.objects.all().values()
+    return JsonResponse(list(tasks), safe=False)
+
+
+def get_task(request, id):
+    task = Task.objects.filter(id=id).values().first()
+    return JsonResponse(task)
+
+
+def create_task(request):
+    if request.method == "POST":
+        title = request.POST.get("title")
+        description = request.POST.get("description")
+        task = Task.objects.create(title=title, description=description)
+        return JsonResponse({"id": task.id})
+
+
+def delete_task(request, id):
+    Task.objects.filter(id=id).delete()
+    return JsonResponse({"deleted": True})
+
